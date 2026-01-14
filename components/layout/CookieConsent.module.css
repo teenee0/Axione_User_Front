@@ -1,0 +1,92 @@
+.cookieBanner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 1rem;
+  z-index: 10000;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cookieContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cookieIcon {
+  font-size: 2rem;
+}
+
+.cookieText {
+  flex: 1;
+  min-width: 200px;
+}
+
+.cookieTitle {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.cookieDescription {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.cookieLink {
+  color: #3498db;
+  text-decoration: underline;
+}
+
+.cookieActions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.cookieButton {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: opacity 0.2s;
+}
+
+.acceptButton {
+  background: #27ae60;
+  color: white;
+}
+
+.declineButton {
+  background: #e74c3c;
+  color: white;
+}
+
+.closeButton {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .cookieContent {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .cookieActions {
+    width: 100%;
+    justify-content: center;
+  }
+}
+

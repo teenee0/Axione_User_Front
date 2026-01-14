@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VendorVillage Marketplace - Next.js приложение
 
-## Getting Started
+Маркетплейс-часть приложения VendorVillage, мигрированная на Next.js с поддержкой Server-Side Rendering (SSR).
 
-First, run the development server:
+## Текущий статус миграции
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### ✅ Завершено
+
+1. **Базовая инфраструктура**
+   - Создано Next.js приложение с TypeScript
+   - Настроена конфигурация окружения
+   - Созданы API клиенты (клиентский и серверный)
+   - Настроен middleware для аутентификации
+
+2. **Контексты**
+   - ThemeContext - управление темой (светлая/темная)
+   - SnowfallContext - управление эффектом снега
+   - TooManyRequestsContext - обработка ошибок 429
+
+3. **Базовая структура**
+   - Корневой layout с провайдерами
+   - Базовая главная страница
+   - MarketplaceLayout компонент
+
+3. **Layout компоненты**
+   - ✅ Header - базовая версия создана
+   - ✅ Footer - базовая версия создана
+   - ✅ CookieConsent - мигрирован
+
+4. **Wrapper компоненты**
+   - ✅ CityRequiredWrapper - мигрирован
+   - ✅ ResponsiveRoute - мигрирован
+   - ✅ TokenRefreshManager - мигрирован
+
+5. **UI компоненты**
+   - ✅ SnowfallEffect - мигрирован
+   - ✅ TooManyRequestsModalManager - мигрирован
+   - ✅ ProductCard, Loader, TextType, LogoLoop - базовые версии созданы
+   - ✅ CitySelector, ThemeToggle, SnowfallToggle - созданы
+
+6. **Хуки**
+   - ✅ useAuth - мигрирован
+   - ✅ useCity - мигрирован
+   - ✅ useIsMobile - мигрирован
+
+### 🔄 В процессе
+
+### ⏳ Следующие шаги
+
+1. Создать все страницы Next.js согласно структуре маршрутов:
+   - `/registration-login` - авторизация
+   - `/marketplace` - маркетплейс
+   - `/marketplace/categories` - категории
+   - `/marketplace/products/[pk]` - детали продукта
+   - `/account` - личный кабинет (приватная)
+   - И другие маршруты
+
+2. Настроить SSR для страниц с данными (Server Components или getServerSideProps)
+
+3. Улучшить стили и перенести ассеты из оригинального приложения
+
+4. Добавить полную функциональность компонентов (например, поиск в Header)
+
+## Структура проекта
+
+```
+vendorvillage-marketplace/
+├── app/                          # Next.js App Router
+│   ├── layout.tsx               # Корневой layout
+│   ├── page.tsx                 # Главная страница
+│   └── [другие страницы]        # Остальные маршруты
+├── components/                  # React компоненты
+│   ├── layout/                  # Layout компоненты
+│   ├── pages/                   # Компоненты страниц
+│   ├── ui/                      # UI компоненты
+│   └── wrappers/                # Wrapper компоненты
+├── contexts/                     # React контексты
+├── lib/                         # Утилиты и библиотеки
+│   └── api/                     # API клиенты
+├── config/                      # Конфигурация
+│   └── environment.ts           # Настройки окружения
+└── middleware.ts                # Next.js middleware
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Установка и запуск
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Установка зависимостей
+npm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Разработка (порт 3001)
+npm run dev
 
-## Learn More
+# Сборка для продакшена
+npm run build
 
-To learn more about Next.js, take a look at the following resources:
+# Запуск продакшен версии (порт 3001)
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Примечание:** Приложение запускается на порту **3001** вместо стандартного 3000, чтобы избежать конфликтов с другими приложениями.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Переменные окружения
 
-## Deploy on Vercel
+Создайте файл `.env.local`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```env
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000
+NEXT_PUBLIC_MEDIA_BASE_URL=http://127.0.0.1:8000
+NEXT_PUBLIC_APP_ENV=development
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Особенности
+
+- **SSR**: Поддержка Server-Side Rendering для улучшения SEO и производительности
+- **TypeScript**: Полная типизация для надежности кода
+- **Аутентификация**: Middleware для защиты приватных маршрутов
+- **Темы**: Поддержка светлой и темной темы
+- **Адаптивность**: Responsive дизайн для мобильных и десктопных устройств
+
+## Документация
+
+Подробный план миграции см. в [MIGRATION_PLAN.md](./MIGRATION_PLAN.md)
